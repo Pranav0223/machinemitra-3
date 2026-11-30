@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+body { font-family: var(--font-sans); }
+
+@utility card { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed; }
+@utility btn-primary { @apply btn bg-teal-700 text-white hover:bg-teal-800; }
+@utility btn-ghost { @apply btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-50; }
+@utility input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600; }
+@utility label { @apply text-xs font-semibold uppercase tracking-wide text-slate-500; }
+
+body { background: #F4F1EA; color: #0f172a; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  main { padding: 0 !important; }
+}
+
+/* ---------------------------------------------------------------- machine visuals */
+.mm-blueprint {
+  background-color: #0E1A23;
+  background-image:
+    linear-gradient(rgba(148, 197, 214, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 197, 214, 0.07) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 30%, rgba(45, 212, 191, 0.10), transparent 65%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+@keyframes mm-pulse { 0%, 100% { stroke-opacity: 1; stroke-width: 3.5 } 50% { stroke-opacity: 0.45; stroke-width: 6 } }
+.mm-pulse { animation: mm-pulse 1.6s ease-in-out infinite; }
+@keyframes mm-ping { 0% { transform: scale(1); opacity: 0.8 } 100% { transform: scale(2.6); opacity: 0 } }
+.mm-ping { transform-box: fill-box; transform-origin: center; animation: mm-ping 1.6s ease-out infinite; }
+@keyframes mm-spin { to { transform: rotate(360deg) } }
+.mm-spin { animation: mm-spin 0.9s linear infinite; }
+.mm-spin-slow { animation: mm-spin 4s linear infinite; }
+@keyframes mm-blink { 0%, 70% { opacity: 1 } 71%, 100% { opacity: 0.55 } }
+.mm-blink { animation: mm-blink 1.2s steps(1) infinite; }
+@keyframes mm-lamp { 0%, 100% { opacity: 1 } 50% { opacity: 0.7 } }
+.mm-lamp { animation: mm-lamp 1.4s ease-in-out infinite; }
+.mm-andon-red { box-shadow: 0 0 10px 2px rgba(239, 68, 68, .8); animation: mm-lamp 1s ease-in-out infinite; }
+.mm-andon-amber { box-shadow: 0 0 10px 2px rgba(245, 158, 11, .8); animation: mm-lamp 1.4s ease-in-out infinite; }
+.mm-andon-green { box-shadow: 0 0 10px 2px rgba(34, 197, 94, .7); }
+.mm-digits { filter: drop-shadow(0 0 4px rgba(255, 90, 79, .55)); }
+.mm-hazard { background-image: repeating-linear-gradient(-45deg, #F59E0B 0 14px, #111827 14px 28px); }
+@keyframes mm-wave { 0%, 100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+.mm-wave > span { display: inline-block; width: 5px; border-radius: 9999px; background: currentColor; transform-origin: center; animation: mm-wave 1s ease-in-out infinite; }
+@keyframes mm-rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.mm-rise { animation: mm-rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .mm-pulse, .mm-ping, .mm-spin, .mm-spin-slow, .mm-blink, .mm-lamp, .mm-andon-red, .mm-andon-amber, .mm-wave > span, .mm-rise { animation: none !important; }
+}

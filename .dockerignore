@@ -1,0 +1,7 @@
+**/node_modules
+frontend/dist
+backend/static
+backend/data/*.db
+**/__pycache__
+**/.pytest_cache
+.env
